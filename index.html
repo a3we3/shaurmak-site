@@ -1,79 +1,146 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#120d09">
-  <meta name="description" content="ШАУРМАК — шаурма в Корзунах. Сырная, грибная, терияки, барбекю и другие вкусы.">
-  <title>ШАУРМАК — шаурма в Корзунах</title>
-  <style>
-    :root{--bg:#100c09;--panel:#1b1410;--panel2:#241a13;--orange:#ff9d00;--yellow:#ffc21a;--text:#fff8ef;--muted:#c9b9a8;--line:#453225}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#3b210d 0,transparent 36%),var(--bg);color:var(--text);font:16px/1.5 Arial,Helvetica,sans-serif}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:5;background:#100c09ed;border-bottom:1px solid #392719;backdrop-filter:blur(12px)}
-    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:25px;letter-spacing:.5px}
-    .logo{width:48px;height:40px;display:grid;place-items:center;color:var(--orange);font-size:43px;font-weight:1000;line-height:1;transform:scaleX(-1);text-shadow:0 0 16px #ff8c0055}
-    nav{display:flex;gap:26px;color:#eee;font-weight:700;font-size:14px}nav a:hover{color:var(--yellow)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#ffb000,#ff8700);color:#1b1005;font-weight:900;cursor:pointer;box-shadow:0 7px 22px #ff92002b}
-    .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.outline{background:transparent;color:var(--yellow);border:1px solid var(--orange);box-shadow:none}
-    .hero{padding:62px 0 56px;min-height:410px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:34px}
-    .eyebrow{color:var(--yellow);font-weight:900;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(46px,7vw,76px);line-height:.98;margin:12px 0 16px;font-weight:1000;letter-spacing:-2px}.hero h1 span{color:var(--orange)}
-    .hero p{color:var(--muted);font-size:19px;max-width:510px}.hero-art{min-height:280px;border:1px solid #6b3b14;border-radius:28px;background:linear-gradient(120deg,#24150b,#100c09 60%),radial-gradient(circle at 70% 30%,#ff9b0033,transparent 50%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-    .hero-art:before{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:#ff98001c;filter:blur(20px)}
-    .wrap-art{position:relative;font-size:clamp(100px,18vw,190px);filter:drop-shadow(0 20px 20px #000);transform:rotate(-12deg)}
-    .hero-note{position:absolute;right:24px;bottom:22px;color:var(--yellow);font-size:25px;font-weight:900;font-style:italic;transform:rotate(-7deg)}
-    section{padding:32px 0 48px}.section-title{font-size:34px;margin:0 0 8px;display:flex;align-items:center;gap:13px}.section-title:before{content:"";width:8px;height:34px;background:var(--orange);transform:skew(-15deg);border-radius:3px}.sub{color:var(--muted);margin:0 0 24px}
-    .menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.item{background:linear-gradient(145deg,#241910,#17110d);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;min-height:220px;transition:.2s}.item:hover{border-color:var(--orange);transform:translateY(-3px)}
-    .food-icon{font-size:43px;margin-bottom:12px}.item h3{margin:0 0 5px;font-size:20px}.item p{color:var(--muted);margin:0 0 18px;font-size:14px;flex:1}
-    .prices{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:12px;font-weight:900;color:var(--yellow)}
-    .price small{display:block;color:var(--muted);font-weight:500;font-size:12px}.price strong{font-size:20px}
-    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.info{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}.info h3{font-size:23px;margin:0 0 16px}.address{font-size:17px;margin-bottom:15px}.muted{color:var(--muted)}
-    .hours{color:var(--yellow);font-weight:900}.contact-number{font-size:27px;font-weight:900;color:var(--yellow);display:block;margin:10px 0 18px}
-    .review-form{display:grid;gap:10px;margin-top:15px}.review-form input,.review-form textarea,.review-form select{width:100%;border:1px solid var(--line);border-radius:10px;background:#100c09;color:var(--text);padding:12px;font:inherit}.review-form textarea{min-height:90px;resize:vertical}
-    .notice{font-size:13px;color:var(--muted);margin-top:10px}.footer{border-top:1px solid #654018;background:#090705;padding:25px 0;color:var(--muted);font-size:14px}.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    @media(max-width:850px){nav{gap:12px}.menu-grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{min-height:220px}.info-grid{grid-template-columns:1fr}}
-    @media(max-width:560px){.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.brand{font-size:21px}nav{order:3;width:100%;overflow:auto;padding:5px 0 8px;font-size:13px}.nav>.btn{padding:10px 14px}.hero{padding:40px 0}.hero p{font-size:16px}.menu-grid{grid-template-columns:1fr 1fr;gap:10px}.item{padding:14px;min-height:205px}.item h3{font-size:17px}.prices{flex-direction:column}.section-title{font-size:28px}.info{padding:18px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="ШАУРМАК — вкусная шаурма в Корзунах. Заказывайте по телефону!">
+<title>ШАУРМАК — вкусная шаурма</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#111;color:#fff;font-family:Arial,sans-serif}
+:root{--orange:#ff9700;--dark:#191919;--muted:#bbb}
+a{color:inherit;text-decoration:none}
+header{background:#151515;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:5;border-bottom:1px solid #333}
+.logo{font-size:27px;font-weight:900;color:var(--orange)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a:hover{color:var(--orange)}
+.call{background:var(--orange);color:#111;padding:13px 20px;border-radius:30px;font-weight:bold}
+.hero{padding:85px 20px;text-align:center;background:radial-gradient(ellipse at center,#563000,#17120c 65%,#111)}
+.hero h1{font-size:clamp(38px,7vw,68px);margin:0 0 18px}
+.hero h1 span{color:var(--orange)}
+.hero p{font-size:19px;color:#ddd;line-height:1.6}
+.btn{display:inline-block;background:var(--orange);color:#111;padding:15px 25px;border-radius:30px;font-weight:bold;margin-top:18px}
+section{padding:65px 6%;max-width:1250px;margin:auto}
+.heading{text-align:center;font-size:34px;margin-bottom:12px}
+.sub{text-align:center;color:var(--muted);margin-bottom:35px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.item{background:#202020;border:1px solid #383838;border-radius:17px;padding:22px;transition:.2s}
+.item:hover{border-color:var(--orange);transform:translateY(-3px)}
+.food-icon{font-size:43px;margin-bottom:12px}
+.item h3{font-size:22px;margin:5px 0 12px}
+.item p{color:#bbb;line-height:1.5;min-height:42px}
+.price{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #444;padding-top:13px;margin-top:15px}
+.price strong{color:var(--orange);font-size:18px}
+.order{display:block;text-align:center;background:#ff9700;color:#111;padding:11px;border-radius:10px;font-weight:bold;margin-top:15px}
+.info{background:#1d1d1d;border-radius:18px;padding:25px;margin-bottom:15px;border:1px solid #383838}
+.info h3{color:var(--orange);margin-top:0}
+.info p{color:#ddd;line-height:1.7}
+footer{text-align:center;background:#080808;padding:30px;color:#aaa}
+footer strong{color:var(--orange)}
+@media(max-width:650px){
+header{flex-wrap:wrap;justify-content:center}
+nav{justify-content:center;gap:13px;font-size:14px}
+.hero{padding:65px 15px}
+section{padding:45px 16px}
+.heading{font-size:29px}
+}
+</style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="brand" href="#home"><span class="logo">M</span><span>ШАУРМАК</span></a>
-  <nav><a href="#home">Главная</a><a href="#menu">Меню</a><a href="#place">Наша точка</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
-  <a class="btn" href="tel:+375336811158">☎ Позвонить</a>
-</div></header>
-<main>
-  <div class="wrap hero" id="home">
-    <div><div class="eyebrow">Сочно. Быстро. Вкусно.</div><h1>ТВОЯ ШАУРМА.<br><span>ТВОЙ ВКУС.</span></h1>
-      <p>Выбирай любимый вкус и размер. Ждём тебя в Корзунах!</p>
-      <a class="btn" href="#menu">Посмотреть меню →</a>
-    </div>
-    <div class="hero-art" aria-label="Иллюстрация шаурмы"><div class="wrap-art">🌯</div><div class="hero-note">Всегда вкусно!</div></div>
-  </div>
-  <section class="wrap" id="menu"><h2 class="section-title">Наше меню</h2><p class="sub">Все вкусы доступны в двух размерах.</p>
-    <div class="menu-grid" id="menuGrid"></div>
-  </section>
-  <section class="wrap" id="place"><h2 class="section-title">Где нас найти</h2><p class="sub">Одна точка продаж в Смиловичском сельсовете.</p>
-    <div class="info-grid">
-      <div class="info"><h3>📍 Наша точка</h3><div class="address">Минская область, Червенский район,<br>Смиловичский сельсовет, д. Корзуны,<br>Могилёвская ул., 17</div><div class="hours">Ежедневно: 10:00–22:00</div><p class="muted">Перед поездкой можно уточнить наличие по телефону.</p>
-        <a class="btn outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Могилёвская+17+Корзуны+Беларусь">Открыть карту →</a>
-      </div>
-      <div class="info" id="contacts"><h3>☎ Контакты</h3><p class="muted">Позвони, чтобы уточнить заказ и время приготовления.</p><a class="contact-number" href="tel:+375336811158">+375 33 681-11-58</a><a class="btn" href="tel:+375336811158">Позвонить сейчас</a></div>
-    </div>
-  </section>
-  <section class="wrap" id="reviews"><h2 class="section-title">Отзывы клиентов</h2><p class="sub">Расскажи, как тебе наша шаурма.</p>
-    <div class="info"><form class="review-form" id="reviewForm">
-      <input id="reviewName" maxlength="50" placeholder="Твоё имя" required>
-      <select id="reviewRating" aria-label="Оценка"><option value="5">★★★★★ — Отлично</option><option value="4">★★★★☆ — Хорошо</option><option value="3">★★★☆☆ — Нормально</option><option value="2">★★☆☆☆ — Есть замечания</option><option value="1">★☆☆☆☆ — Плохо</option></select>
-      <textarea id="reviewText" maxlength="700" placeholder="Напиши отзыв..." required></textarea>
-      <button class="btn" type="submit">Подготовить отзыв</button>
-    </form><p class="notice" id="reviewNotice">Важно: сейчас форма только подготавливает отзыв для отправки владельцу. Чтобы отзывы сохранялись и отображались на сайте для всех посетителей, нужно подключить отдельный сервис или базу данных и модерацию.</p></div>
-  </section>
-</main>
-<footer class="footer"><div class="wrap footer-row"><span><strong style="color:#fff">ШАУРМАК</strong> · Быстро. Вкусно. По-настоящему.</span><span>Сделано с ❤️ в Беларуси</span></div></footer>
+
+<header>
+<div class="logo">🌯 ШАУРМАК</div>
+<nav>
+<a href="#home">Главная</a>
+<a href="#menu">Меню</a>
+<a href="#address">Адрес</a>
+<a href="#contacts">Контакты</a>
+</nav>
+<a class="call" href="tel:+375336811158">☎ Позвонить</a>
+</header>
+
+<div class="hero" id="home">
+<h1>НАСТОЯЩАЯ <span>ШАУРМА</span></h1>
+<p>Свежие продукты, сочное мясо и любимые вкусы!<br>Ждём тебя в ШАУРМАК.</p>
+<a class="btn" href="#menu">СМОТРЕТЬ МЕНЮ</a>
+</div>
+
+<section id="menu">
+<h2 class="heading">НАШЕ МЕНЮ</h2>
+<p class="sub">Выбирай свой любимый вкус!</p>
+
+<div class="menu" id="products"></div>
+</section>
+
+<section id="address">
+<h2 class="heading">ГДЕ НАС НАЙТИ?</h2>
+<p class="sub">Будем рады видеть тебя!</p>
+<div class="info">
+<h3>📍 Наш адрес</h3>
+<p>Беларусь, Минская область, Червенский район,<br>
+Смиловичский сельсовет, д. Корзуны,<br>
+Могилёвская улица, 17.</p>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Беларусь%2C+Минская+область%2C+Червенский+район%2C+д.+Корзуны%2C+Могилёвская+улица%2C+17">ПОКАЗАТЬ НА КАРТЕ</a>
+</div>
+<div class="info">
+<h3>🕒 Время работы</h3>
+<p>Ежедневно: <strong>10:00–22:00</strong></p>
+</div>
+</section>
+
+<section id="contacts">
+<h2 class="heading">СВЯЖИСЬ С НАМИ</h2>
+<p class="sub">Остались вопросы? Просто позвони!</p>
+<div class="info" style="text-align:center">
+<h3>☎ Телефон для заказа</h3>
+<p style="font-size:25px;font-weight:bold">+375 33 681-11-58</p>
+<a class="btn" href="tel:+375336811158">ПОЗВОНИТЬ СЕЙЧАС</a>
+</div>
+</section>
+
+<footer>
+<strong>ШАУРМАК</strong>
+<p>Вкус, который хочется повторить!</p>
+<p>© 2026 ШАУРМАК. Все права защищены.</p>
+</footer>
+
 <script>
-const flavors = ["Сырная","Грибная","Терияки","Барбекю","Горчичная","Мексикано","Гавайская","Американская","Кавказская"];
-const grid=document.getElementById("menuGrid");
-flavors.forEach((name,i)=>{const card=document.createElement("article");card.className="item";card.innerHTML=`<div class="food-icon">🌯</div><h3>${name}</h3><p>Свежеприготовленная шаурма. Сочный вкус и фирменное настроение.</p><div class="prices"><div class="price"><small>400 г</small><strong>10 BYN</strong></div><div class="price"><small>500 г</small><strong>13 BYN</strong></div></div>`;grid.appendChild(card)});
-document.getElementById("reviewForm").addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("reviewName").value.trim();const rating=document.getElementById("reviewRating").value;const message=document.getElementById("reviewText").value.trim();const body=`Отзыв для ШАУРМАК%0AИмя: ${encodeURIComponent(name)}%0AОценка: ${rating}/5%0AОтзыв: ${encodeURIComponent(message)}`;document.getElementById("reviewNotice").textContent="Откроется приложение электронной почты, если оно настроено. Пока отзывы не публикуются автоматически.";window.location.href=`mailto:?subject=${encodeURIComponent("Отзыв для ШАУРМАК")}&body=${body}`;});
+const flavors = [
+"Сырная",
+"Грибная",
+"Терияки",
+"Барбекю",
+"Горчичная",
+"Мексикано",
+"Гавайская",
+"Американская",
+"Кавказская"
+];
+
+const products = document.getElementById("products");
+
+flavors.forEach((name, index) => {
+const card = document.createElement("article");
+card.className = "item";
+card.innerHTML = `
+<div class="food-icon">🌯</div>
+<h3>${name}</h3>
+<p>Вкусная шаурма с фирменным сочетанием ингредиентов.</p>
+<div class="price">
+<span>400 г</span>
+<strong>10 BYN</strong>
+</div>
+<div class="price">
+<span>500 г</span>
+<strong>13 BYN</strong>
+</div>
+<a class="order" href="tel:+375336811158">Заказать по телефону</a>
+`;
+products.appendChild(card);
+});
 </script>
-</body></html>
+
+</body>
+</html>
